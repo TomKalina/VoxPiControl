@@ -132,85 +132,77 @@ ALSA MIDI / SysEx
 
 ### REST
 
-#### Health
+**Health**
 `GET /api/health`
 ```json
 { "ok": true, "deviceConnected": true }
+```
 
-State
-GET /api/state
-
+**State**
+`GET /api/state`
+```json
 { "amp": {}, "effects": {}, "program": {} }
+```
 
-Set parameter
-POST /api/param
-
+**Set parameter**
+`POST /api/param`
+```json
 { "param": "amp.gain", "value": 0.65 }
+```
 
-Load preset
-POST /api/program/load
-
+**Load preset**
+`POST /api/program/load`
+```json
 { "id": 12 }
+```
 
+### WebSocket Events
 
-⸻
+**Server → Client**
+- `state:update`
+- `device:connected`
+- `device:disconnected`
 
-WebSocket Events
+**Client → Server**
+- `param:set`
+- `program:load`
+- `state:refresh`
 
-Server → Client
-	•	state:update
-	•	device:connected
-	•	device:disconnected
+### 🧪 Testing
+- simulated MIDI device (mock)
+- logging of all SysEx messages
+- debug endpoint for raw SysEx sending
 
-Client → Server
-	•	param:set
-	•	program:load
-	•	state:refresh
+### 📦 Deployment
+- systemd service
+- automatic start on boot
+- restart on failure
 
-⸻
+### 📖 Documentation
+- `docs/setup.md` – Raspberry Pi installation
+- `docs/protocol.md` – VOX SysEx protocol mapping
+- `docs/api.md` – API reference
+- `docs/dev.md` – developer notes
 
-🧪 Testing
-	•	simulated MIDI device (mock)
-	•	logging of all SysEx messages
-	•	debug endpoint for raw SysEx sending
+---
 
-⸻
-
-📦 Deployment
-	•	systemd service
-	•	automatic start on boot
-	•	restart on failure
-
-⸻
-
-📖 Documentation
-	•	docs/setup.md – Raspberry Pi installation
-	•	docs/protocol.md – VOX SysEx protocol mapping
-	•	docs/api.md – API reference
-	•	docs/dev.md – developer notes
-
-⸻
-
-🎸 Project Philosophy
+## 🎸 Project Philosophy
 
 The amp should sound great.
 Control should be simple.
 Hardware should be dumb.
 Software should be smart.
 
-⸻
+---
 
-📌 Project Status
-
-Status: concept / early development
-License: MIT
-Author: (your name here 😉)
+## 📌 Project Status
+- Status: concept / early development
+- License: MIT
+- Author: (your name here 😉)
 
 ---
 
-Pokud chceš, v dalším kroku můžeme:
-- doladit **název (víc “open-source friendly”)**
-- napsat **`docs/protocol.md` skeleton**
-- nebo rovnou **začít psát server kód (Node.js MVP)**
-
-Stačí říct 👉 *next step* 🎸
+## ✅ Next Steps
+- refine the project name (more open-source friendly)
+- write a `docs/protocol.md` skeleton
+- start the server MVP (Node.js)
