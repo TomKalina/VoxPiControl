@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VoxPi Control</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="header-title">
+                <h1 class="app-title">VOXPI CONTROL</h1>
+                <div class="dirty-state" id="dirtyIndicator" aria-label="Unsaved changes">
+                    <span class="dirty-dot"></span>
+                    <span class="dirty-label">Unsaved</span>
+                </div>
+            </div>
+            <div class="connection-status">
+                <span class="status-label">Connection:</span>
+                <div class="status-wrapper">
+                    <span class="status-dot" id="statusIndicator"></span>
+                    <span class="status-text" id="statusText">Disconnected</span>
+                </div>
+            </div>
+        </header>
+
+        <main class="main">
+            <section class="section amp-controls">
+                <h2 class="section-title">Amplifier</h2>
+
+                <div class="control-group">
+                    <label for="modelSelect" class="control-label">Model</label>
+                    <select id="modelSelect" class="control-select">
+                        <option value="">Select Model...</option>
+                        <option value="ac15">AC15</option>
+                        <option value="ac30">AC30</option>
+                        <option value="ac4">AC4</option>
+                        <option value="ac10">AC10</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="gainSlider" class="control-label">
+                        Gain
+                        <span class="control-value" id="gainValue">50%</span>
+                    </label>
+                    <input type="range" id="gainSlider" class="control-slider" min="0" max="100" value="50">
+                </div>
+
+                <div class="control-group">
+                    <label for="volumeSlider" class="control-label">
+                        Master Volume
+                        <span class="control-value" id="volumeValue">50%</span>
+                    </label>
+                    <input type="range" id="volumeSlider" class="control-slider" min="0" max="100" value="50">
+                </div>
+            </section>
+
+            <section class="section eq-controls">
+                <h2 class="section-title">Equalizer</h2>
+
+                <div class="control-group">
+                    <label for="bassSlider" class="control-label">
+                        Bass
+                        <span class="control-value" id="bassValue">5</span>
+                    </label>
+                    <input type="range" id="bassSlider" class="control-slider" min="0" max="10" value="5">
+                </div>
+
+                <div class="control-group">
+                    <label for="midSlider" class="control-label">
+                        Mid
+                        <span class="control-value" id="midValue">5</span>
+                    </label>
+                    <input type="range" id="midSlider" class="control-slider" min="0" max="10" value="5">
+                </div>
+
+                <div class="control-group">
+                    <label for="trebleSlider" class="control-label">
+                        Treble
+                        <span class="control-value" id="trebleValue">5</span>
+                    </label>
+                    <input type="range" id="trebleSlider" class="control-slider" min="0" max="10" value="5">
+                </div>
+            </section>
+        </main>
+
+        <section class="section effects-section">
+            <h2 class="section-title">Effects</h2>
+            <div class="effects-grid">
+                <button class="effect-toggle" id="effectReverb" data-effect="reverb">
+                    <span class="effect-indicator"></span>
+                    Reverb
+                </button>
+                <button class="effect-toggle" id="effectTremolo" data-effect="tremolo">
+                    <span class="effect-indicator"></span>
+                    Tremolo
+                </button>
+                <button class="effect-toggle" id="effectChorus" data-effect="chorus">
+                    <span class="effect-indicator"></span>
+                    Chorus
+                </button>
+                <button class="effect-toggle" id="effectDelay" data-effect="delay">
+                    <span class="effect-indicator"></span>
+                    Delay
+                </button>
+            </div>
+        </section>
+
+        <section class="section program-section">
+            <h2 class="section-title">Load Program</h2>
+            <div class="program-controls">
+                <div class="program-input-group">
+                    <label for="programIdInput" class="control-label">Program ID</label>
+                    <input type="text" id="programIdInput" class="control-input" placeholder="1-99">
+                </div>
+                <button class="btn btn-primary" id="programLoadBtn">Load Program</button>
+            </div>
+        </section>
+
+        <section class="section sysex-section">
+            <h2 class="section-title">SysEx Debug</h2>
+            <div class="sysex-controls">
+                <div class="sysex-input-group">
+                    <label for="sysexInput" class="control-label">SysEx Bytes</label>
+                    <textarea id="sysexInput" class="sysex-textarea" placeholder="Enter hex bytes separated by spaces, commas or newlines&#10;Example: F0 00 01 74 03 00 F7" rows="3"></textarea>
+                </div>
+                <div class="sysex-action-row">
+                    <button class="btn btn-primary" id="sysexSendBtn">Send SysEx</button>
+                    <div class="sysex-status">
+                        <span class="sysex-status-label">Status:</span>
+                        <span class="sysex-status-text" id="sysexStatus">Ready</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section log-section">
+            <h2 class="section-title">Status Log</h2>
+            <div class="log-container">
+                <div class="log-area" id="logArea">
+                    <div class="log-entry log-info">Waiting for connection...</div>
+                </div>
+            </div>
+        </section>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>

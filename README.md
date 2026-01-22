@@ -115,8 +115,8 @@ ALSA MIDI / SysEx
 ## 🧰 Technology Stack
 
 ### Backend (Raspberry Pi)
-- Node.js (LTS)
-- Express / Fastify
+- Node.js 20.19.2
+- Express
 - WebSocket (`ws`)
 - ALSA MIDI
 - SysEx (VOX vendor-specific)
@@ -125,6 +125,77 @@ ALSA MIDI / SysEx
 - HTML / CSS / JS (or React / Vite)
 - WebSocket client
 - responsive, mobile-friendly UI
+
+---
+
+## 🛠️ Raspberry Pi Setup (Node.js)
+
+### 1) Dependencies
+- Node.js `v20.19.2`
+- npm (bundled with Node)
+- build tools for native MIDI addon: `build-essential`, `python3`, `make`, `g++`
+- ALSA headers: `libasound2-dev`
+
+### 2) Install system packages
+```bash
+sudo apt update
+sudo apt install -y git curl build-essential python3 make g++ libasound2-dev
+```
+
+### 3) Verify Node.js
+```bash
+node -v
+# expected: v20.19.2
+```
+
+### 4) Clone repository
+```bash
+git clone https://github.com/TomKalina/VoxPiControl.git
+cd VoxPiControl/backend
+```
+
+### 5) Install dependencies and run
+```bash
+npm install
+npm run start
+```
+
+### 5.0) Open the UI
+- `http://<raspberry-pi-ip>:3000/`
+- SysEx Debug accepts hex bytes separated by spaces, commas, or newlines.
+
+### 5.1) Select MIDI port (optional)
+```bash
+export MIDI_PORT_NAME=VOX
+# export USE_MOCK_MIDI=true
+```
+
+### 6) Run as a service (systemd)
+```bash
+sudo tee /etc/systemd/system/voxpicontrol.service > /dev/null <<'EOF'
+[Unit]
+Description=VoxPiControl Backend
+After=network-online.target
+
+[Service]
+Type=simple
+User=vox
+WorkingDirectory=/home/vox/VoxPiControl/backend
+Environment=NODE_ENV=production
+Environment=MIDI_PORT_NAME=VOX
+ExecStart=/usr/bin/env node /home/vox/VoxPiControl/backend/src/index.js
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
+EOF
+
+sudo systemctl daemon-reload
+sudo systemctl enable voxpicontrol
+sudo systemctl start voxpicontrol
+sudo systemctl status voxpicontrol
+```
 
 ---
 
@@ -154,6 +225,12 @@ ALSA MIDI / SysEx
 `POST /api/program/load`
 ```json
 { "id": 12 }
+```
+
+**Send SysEx**
+`POST /api/sysex`
+```json
+{ "message": [240, 0, 1, 116, 3, 0, 247] }
 ```
 
 ### WebSocket Events

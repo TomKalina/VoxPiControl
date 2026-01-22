@@ -1,0 +1,30 @@
+### Health
+GET http://vox.local/api/health
+
+### Get state
+GET http://vox.local/api/state
+
+### Set parameter
+POST http://vox.local/api/param
+Content-Type: application/json
+
+{
+  "param": "amp.gain",
+  "value": 0.65
+}
+
+### Load program
+POST http://vox.local/api/program/load
+Content-Type: application/json
+
+{
+  "id": 12
+}
+
+### Send SysEx
+POST http://vox.local/api/sysex
+Content-Type: application/json
+
+{
+  "message": [240, 0, 1, 116, 3, 0, 247]
+}
