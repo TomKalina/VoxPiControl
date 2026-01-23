@@ -320,6 +320,15 @@ body {
     background: var(--accent);
 }
 
+.effect-type-selectors {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--space-lg);
+    margin-top: var(--space-lg);
+    padding-top: var(--space-lg);
+    border-top: 1px solid var(--border);
+}
+
 .program-section {
     margin-bottom: var(--space-lg);
 }

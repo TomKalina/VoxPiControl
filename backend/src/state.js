@@ -12,8 +12,22 @@ const state = {
     }
   },
   effects: {
-    enabled: false,
-    params: {}
+    noiseReduction: 0.5,
+    pedal1: {
+      enabled: false,
+      type: 0,
+      params: {}
+    },
+    pedal2: {
+      enabled: false,
+      type: 0,
+      params: {}
+    },
+    reverb: {
+      enabled: false,
+      type: 0,
+      params: {}
+    }
   },
   program: {
     id: 0,

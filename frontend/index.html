@@ -33,10 +33,26 @@
                     <label for="modelSelect" class="control-label">Model</label>
                     <select id="modelSelect" class="control-select">
                         <option value="">Select Model...</option>
-                        <option value="ac15">AC15</option>
-                        <option value="ac30">AC30</option>
-                        <option value="ac4">AC4</option>
-                        <option value="ac10">AC10</option>
+                        <option value="00">Deluxe CL Vibrato</option>
+                        <option value="01">Deluxe CL Normal</option>
+                        <option value="02">Tweed 4x10 Bright</option>
+                        <option value="03">Tweed 4x10 Normal</option>
+                        <option value="04">Boutique CL</option>
+                        <option value="05">Boutique OD</option>
+                        <option value="06">VOX AC30</option>
+                        <option value="07">VOX AC30TB</option>
+                        <option value="08">Brit 1959 Treble</option>
+                        <option value="09">Brit 1959 Normal</option>
+                        <option value="10">Brit 800</option>
+                        <option value="11">Brit VM</option>
+                        <option value="12">SL-OD</option>
+                        <option value="13">Double Rec</option>
+                        <option value="14">Cali Elation</option>
+                        <option value="15">Erupt III Ch2</option>
+                        <option value="16">Erupt III Ch3</option>
+                        <option value="17">Boutique Metal</option>
+                        <option value="18">Brit OR MKII</option>
+                        <option value="19">Original CL</option>
                     </select>
                 </div>
 
@@ -89,22 +105,59 @@
         <section class="section effects-section">
             <h2 class="section-title">Effects</h2>
             <div class="effects-grid">
-                <button class="effect-toggle" id="effectReverb" data-effect="reverb">
+                <button class="effect-toggle" data-effect-block="pedal1">
+                    <span class="effect-indicator"></span>
+                    Pedal 1
+                </button>
+                <button class="effect-toggle" data-effect-block="pedal2">
+                    <span class="effect-indicator"></span>
+                    Pedal 2
+                </button>
+                <button class="effect-toggle" data-effect-block="reverb">
                     <span class="effect-indicator"></span>
                     Reverb
                 </button>
-                <button class="effect-toggle" id="effectTremolo" data-effect="tremolo">
-                    <span class="effect-indicator"></span>
-                    Tremolo
-                </button>
-                <button class="effect-toggle" id="effectChorus" data-effect="chorus">
-                    <span class="effect-indicator"></span>
-                    Chorus
-                </button>
-                <button class="effect-toggle" id="effectDelay" data-effect="delay">
-                    <span class="effect-indicator"></span>
-                    Delay
-                </button>
+            </div>
+
+            <div class="effect-type-selectors">
+                <div class="control-group">
+                    <label for="pedal1Type" class="control-label">Pedal 1 Type</label>
+                    <select id="pedal1Type" class="control-select" data-effect-type="pedal1">
+                        <option value="00">COMP</option>
+                        <option value="01">CHORUS</option>
+                        <option value="02">OVERDRIVE: TUBE OD</option>
+                        <option value="03">OVERDRIVE: GOLD DRIVE</option>
+                        <option value="04">OVERDRIVE: TREBLE BOOST</option>
+                        <option value="05">OVERDRIVE: RC TURBO</option>
+                        <option value="06">DISTORTION: ORANGE DIST</option>
+                        <option value="07">DISTORTION: FAT DIST</option>
+                        <option value="08">DISTORTION: BRIT LEAD</option>
+                        <option value="09">DISTORTION: FUZZ</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="pedal2Type" class="control-label">Pedal 2 Type</label>
+                    <select id="pedal2Type" class="control-select" data-effect-type="pedal2">
+                        <option value="00">FLANGER</option>
+                        <option value="01">PHASER: BLACK</option>
+                        <option value="02">PHASER: ORANGE 1</option>
+                        <option value="03">PHASER: ORANGE 2</option>
+                        <option value="04">TREMOLO</option>
+                        <option value="05">DELAY: TAPE ECHO</option>
+                        <option value="06">DELAY: ANALOG DELAY</option>
+                    </select>
+                </div>
+
+                <div class="control-group">
+                    <label for="reverbType" class="control-label">Reverb Type</label>
+                    <select id="reverbType" class="control-select" data-effect-type="reverb">
+                        <option value="00">ROOM</option>
+                        <option value="01">SPRING</option>
+                        <option value="02">HALL</option>
+                        <option value="03">PLATE</option>
+                    </select>
+                </div>
             </div>
         </section>
 

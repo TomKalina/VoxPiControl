@@ -5,6 +5,7 @@ import express from "express";
 import { WebSocketServer } from "ws";
 import { AlsaMidiDevice } from "./midi/alsa.js";
 import { MockMidiDevice } from "./midi/mock.js";
+import { buildParamChangeMessage, parseParamChangeMessage } from "./midi/protocol.js";
 import { events, getState, setParam, loadProgram } from "./state.js";
 
 const app = express();
@@ -33,6 +34,16 @@ app.post("/api/param", (req, res) => {
   const { param, value } = req.body || {};
   if (!param) {
     res.status(400).json({ ok: false, error: "param is required" });
+    return;
+  }
+
+  try {
+    const message = buildParamChangeMessage(param, value, getState());
+    if (message) {
+      midiDevice.sendSysEx(message);
+    }
+  } catch (error) {
+    res.status(400).json({ ok: false, error: error.message });
     return;
   }
 
@@ -99,6 +110,19 @@ wss.on("connection", (socket) => {
           send(socket, { type: "error", payload: "param is required" });
           return;
         }
+        try {
+          const messageToSend = buildParamChangeMessage(
+            message.payload.param,
+            message.payload.value,
+            getState()
+          );
+          if (messageToSend) {
+            midiDevice.sendSysEx(messageToSend);
+          }
+        } catch (error) {
+          send(socket, { type: "error", payload: error.message });
+          return;
+        }
         setParam(message.payload.param, message.payload.value);
         break;
       case "program:load":
@@ -127,6 +151,14 @@ midiDevice.on("device:connected", () => {
 
 midiDevice.on("device:disconnected", () => {
   broadcast({ type: "device:disconnected" });
+});
+
+midiDevice.on("sysex:received", (message) => {
+  const parsed = parseParamChangeMessage(message, getState());
+  if (!parsed) {
+    return;
+  }
+  setParam(parsed.param, parsed.value);
 });
 
 const port = process.env.PORT || 3000;

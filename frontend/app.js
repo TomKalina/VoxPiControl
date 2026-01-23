@@ -18,7 +18,8 @@ const trebleValue = document.getElementById("trebleValue");
 
 const programIdInput = document.getElementById("programIdInput");
 const programLoadBtn = document.getElementById("programLoadBtn");
-const effectButtons = Array.from(document.querySelectorAll(".effect-toggle"));
+const effectBlockButtons = Array.from(document.querySelectorAll("[data-effect-block]"));
+const effectTypeSelects = Array.from(document.querySelectorAll("[data-effect-type]"));
 
 const sysexInput = document.getElementById("sysexInput");
 const sysexSendBtn = document.getElementById("sysexSendBtn");
@@ -90,13 +91,27 @@ const updateSlider = (slider, label, value, max) => {
   label.textContent = max === 100 ? `${slider.value}%` : slider.value;
 };
 
+const formatSelectValue = (value) => {
+  if (value === undefined || value === null) {
+    return "";
+  }
+  const numericValue = typeof value === "number" ? value : Number.parseInt(value, 10);
+  if (!Number.isNaN(numericValue)) {
+    return numericValue.toString().padStart(2, "0");
+  }
+  return value.toString();
+};
+
 const updateState = (state) => {
   if (!state) {
     return;
   }
 
-  if (state.amp?.model) {
-    modelSelect.value = state.amp.model;
+  if (state.amp?.model !== undefined && state.amp?.model !== null) {
+    const modelValue = formatSelectValue(state.amp.model);
+    if (modelValue) {
+      modelSelect.value = modelValue;
+    }
   }
 
   if (typeof state.amp?.gain === "number") {
@@ -121,10 +136,19 @@ const updateState = (state) => {
 
   updateDirtyState(Boolean(state.program?.dirty));
 
-  effectButtons.forEach((button) => {
-    const effect = button.dataset.effect;
-    const enabled = Boolean(state.effects?.params?.[effect]);
+  effectBlockButtons.forEach((button) => {
+    const block = button.dataset.effectBlock;
+    const enabled = Boolean(state.effects?.[block]?.enabled);
     button.classList.toggle("active", enabled);
+  });
+
+  effectTypeSelects.forEach((select) => {
+    const block = select.dataset.effectType;
+    const typeValue = state.effects?.[block]?.type;
+    const normalized = formatSelectValue(typeValue);
+    if (normalized) {
+      select.value = normalized;
+    }
   });
 };
 
@@ -224,19 +248,41 @@ const init = async () => {
     if (!modelSelect.value) {
       return;
     }
+    const modelValue = Number.parseInt(modelSelect.value, 10);
+    if (Number.isNaN(modelValue)) {
+      return;
+    }
     try {
-      await postJson("/api/param", { param: "amp.model", value: modelSelect.value });
+      await postJson("/api/param", { param: "amp.model", value: modelValue });
     } catch (error) {
       addLog(error.message, "error");
     }
   });
 
-  effectButtons.forEach((button) => {
+  effectBlockButtons.forEach((button) => {
     button.addEventListener("click", async () => {
-      const effect = button.dataset.effect;
+      const block = button.dataset.effectBlock;
       const enabled = !button.classList.contains("active");
       try {
-        await postJson("/api/param", { param: `effects.params.${effect}`, value: enabled });
+        await postJson("/api/param", { param: `effects.${block}.enabled`, value: enabled });
+      } catch (error) {
+        addLog(error.message, "error");
+      }
+    });
+  });
+
+  effectTypeSelects.forEach((select) => {
+    select.addEventListener("change", async () => {
+      if (!select.value) {
+        return;
+      }
+      const block = select.dataset.effectType;
+      const typeValue = Number.parseInt(select.value, 10);
+      if (Number.isNaN(typeValue)) {
+        return;
+      }
+      try {
+        await postJson("/api/param", { param: `effects.${block}.type`, value: typeValue });
       } catch (error) {
         addLog(error.message, "error");
       }
